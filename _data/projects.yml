@@ -1,0 +1,9 @@
+# 按清单顺序展示。新增项目填写 name、category、description 和 url 即可。
+# cover 为封面，logo 可选，叠放在封面左侧。action 默认为「打开项目」。
+- name: AIGame
+  category: 游戏
+  description: 《你倒是掉啊！》15 秒内，你能把 AI 鸟王晃下跷跷板吗？
+  url: https://fuinaru.github.io/AIGame-Play/
+  cover: /assets/img/aigame-wide.webp
+  logo: /assets/img/aigame-title.webp
+  action: 开始游戏
