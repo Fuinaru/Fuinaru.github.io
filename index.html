@@ -1,19 +1,97 @@
 ---
-layout: main
+layout: null
+title: 你倒是掉啊！ · AIGame | Fuinaru
+game_url: https://fuinaru.github.io/AIGame-Play/
 ---
-{% for post in paginator.posts %}
-<article class="post">
-  {% if post.img %}
-    <a class="post-thumbnail" style="background-image: url({{"/assets/img/" | prepend: site.baseurl | append : post.img}})" href="{{post.url | prepend: site.baseurl}}"></a>
-  {% else %}
-  {% endif %}
-  <div class="post-content">
-    <h2 class="post-title"><a href="{{post.url | prepend: site.baseurl}}">{{post.title}}</a></h2>
-    <p>{{ post.content | strip_html | truncatewords: 15 }}</p>
-    <span class="post-date">{{post.date | date: '%Y, %b %d'}}&nbsp;&nbsp;&nbsp;—&nbsp;</span>
-    <span class="post-words">{% capture words %}{{ post.content | number_of_words }}{% endcapture %}{% unless words contains "-" %}{{ words | plus: 250 | divided_by: 250 | append: " minute read" }}{% endunless %}</span>
-  </div>
-</article>
-{% endfor %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#22cfee">
+  <title>{{ page.title }}</title>
+  <meta name="description" content="来 Fuinaru 玩 AIGame《你倒是掉啊！》。左右压板，抓准时机跺一脚，挑战 15 秒内把鸟王晃下跷跷板。">
+  <meta property="og:title" content="{{ page.title }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://fuinaru.github.io/">
+  <meta property="og:image" content="https://fuinaru.github.io/assets/img/aigame-wide.webp">
+  <link rel="icon" href="/assets/img/gamepad.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/portal.css">
+</head>
+<body>
+  <picture class="seaside">
+    <source media="(max-aspect-ratio: 4/7)" srcset="/assets/img/aigame-tall.webp">
+    <source media="(max-aspect-ratio: 6/5)" srcset="/assets/img/aigame-square.webp">
+    <img src="/assets/img/aigame-wide.webp" fetchpriority="high" alt="">
+  </picture>
 
-{% include pagination.html %}
+  <header>
+    <div class="brand"><img src="/assets/img/gamepad.svg" alt="">Fuinaru</div>
+    <a class="github" href="https://github.com/Fuinaru" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.39v-1.49c-2.23.49-2.7-.94-2.7-.94-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.35-1.02.08-2.12 0 0 .67-.21 2.2.82a7.68 7.68 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.43 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.87 3.76-3.66 3.96.29.25.54.74.54 1.49v2.18c0 .22.15.46.55.39A8 8 0 0 0 8 0Z"/>
+      </svg>
+      GitHub
+      <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M3 13 13 3M4 3h9v9"/>
+      </svg>
+    </a>
+  </header>
+
+  <main>
+    <div class="series">
+      <svg viewBox="0 0 60 24" aria-hidden="true">
+        <g id="spark">
+          <path d="M1 12 33 10v4Z"/>
+          <path fill="#ffd032" stroke="currentColor" stroke-width="1.8" d="M47 1q1.5 9.5 11 11-9.5 1.5-11 11-1.5-9.5-11-11Q45.5 10.5 47 1Z"/>
+        </g>
+      </svg>
+      AIGame
+      <svg viewBox="0 0 60 24" aria-hidden="true"><use href="#spark"/></svg>
+    </div>
+    <h1><img src="/assets/img/aigame-title.webp" width="2172" height="724" alt="你倒是掉啊！"></h1>
+    <p class="challenge">15 秒内，把鸟王晃下跷跷板！</p>
+    <div class="actions">
+      <a class="button play" href="{{ page.game_url }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 4.6c0-2 2.1-3.2 3.8-2.2l12.1 7.4a2.55 2.55 0 0 1 0 4.4L8.8 21.6A2.5 2.5 0 0 1 5 19.4Z"/>
+        </svg>
+        开始游戏
+      </a>
+      <button class="button help" type="button" aria-haspopup="dialog" aria-controls="rules">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.75"/>
+          <path d="M9 9a3.1 2.9 0 1 1 4.6 2.55c-1.2.67-1.6 1.04-1.6 2.05M12 17v.1"/>
+        </svg>
+        怎么玩
+      </button>
+    </div>
+  </main>
+
+  <dialog id="rules" aria-labelledby="rules-title">
+    <form method="dialog">
+      <h2 id="rules-title">怎么玩</h2>
+      <button class="close" aria-label="关闭" autofocus>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+      </button>
+      <p>你有 <strong>15 秒</strong>。晃掉皇冠就能得分，让鸟王身体碰到木板或掉进水里就赢了！</p>
+      <dl>
+        <dt>左右压板</dt>
+        <dd>按住木板一端或「压左」「压右」，松手让木板回弹，再换一边。</dd>
+        <dt>跺板</dt>
+        <dd>点一下「跺板」，让木板猛地一震。每 5 秒能用一次，可以边压边跺。</dd>
+      </dl>
+      <p class="keys"><kbd>A</kbd> / <kbd>D</kbd> 压板 <kbd>S</kbd> 跺板 <kbd>空格</kbd> 暂停</p>
+      <a class="button play" href="{{ page.game_url }}">开始游戏</a>
+    </form>
+  </dialog>
+
+  <script>
+    const rules = document.getElementById('rules');
+    document.querySelector('.help').addEventListener('click', () => rules.showModal());
+    rules.addEventListener('click', event => {
+      if (event.target === rules) rules.close();
+    });
+  </script>
+</body>
+</html>
